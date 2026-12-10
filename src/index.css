@@ -1,43 +1,168 @@
 @import "tailwindcss";
+@import "@fontsource-variable/inter";
 
-:root {
-  color-scheme: light dark;
+/* ══════════════════════════════════════════════════════════════════════════
+   PokeCodex — design tokens
+   A restrained, premium dark system. Neutral chrome carries the craft; the
+   colour comes from the data (type badges, stat bars), not the furniture.
+   ══════════════════════════════════════════════════════════════════════════ */
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', 'Menlo', monospace;
+
+  /* surfaces — cool near-black, layered by lightness not by heavy shadow */
+  --color-bg:        #08090b;
+  --color-surface:   #0d0e11;
+  --color-surface-2: #131519;
+  --color-surface-3: #1a1d22;
+
+  /* hairline borders do the structural work */
+  --color-line:        #ffffff14;  /* ~8%  */
+  --color-line-strong: #ffffff24;  /* ~14% */
+
+  /* text ramp */
+  --color-ink:       #ecedef;
+  --color-ink-muted: #9aa0a8;
+  --color-ink-faint: #5d636c;
+
+  /* single confident accent (indigo-violet) — data keeps the rainbow */
+  --color-accent:       #6d5efc;
+  --color-accent-hover: #8073ff;
+  --color-accent-ink:   #ffffff;
+
+  /* semantic (stat bars, damage verdicts) */
+  --color-good: #3fb950;
+  --color-warn: #d8a657;
+  --color-bad:  #f0616d;
+
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 11px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
 }
 
-/* ── Smooth UI layer ─────────────────────────────────────────────────── */
+/* ── Base ─────────────────────────────────────────────────────────────────*/
+:root { color-scheme: dark; }
+
 html { scroll-behavior: smooth; }
 
-* {
-  /* gentle default easing for color/background/border/transform changes */
-  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: 'cv05' 1, 'ss01' 1;  /* subtle Inter refinements */
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-@keyframes fade-in {
-  from { opacity: 0; transform: translateY(6px); }
-  to   { opacity: 1; transform: translateY(0); }
+/* soft ambient glow behind everything — reads as "designed", not flat */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(1200px 600px at 50% -10%, color-mix(in srgb, var(--color-accent) 10%, transparent), transparent 70%),
+    radial-gradient(900px 500px at 100% 0%, color-mix(in srgb, #2563eb 6%, transparent), transparent 60%);
 }
-@keyframes pop-in {
-  0%   { opacity: 0; transform: scale(0.96); }
-  100% { opacity: 1; transform: scale(1); }
-}
-@keyframes bar-grow {
-  from { width: 0; }
-}
+#root { position: relative; z-index: 1; }
 
-.animate-fade-in { animation: fade-in 0.35s ease-out both; }
-.animate-pop-in  { animation: pop-in 0.25s ease-out both; }
+/* tighten display type */
+h1, h2, h3 { letter-spacing: -0.02em; }
 
-/* stagger helper: add inline style --i for index */
+/* ── Motion ───────────────────────────────────────────────────────────────*/
+* { transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+
+@keyframes fade-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes pop-in  { 0% { opacity: 0; transform: scale(0.97); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes bar-grow { from { width: 0; } }
+
+.animate-fade-in { animation: fade-in 0.4s ease-out both; }
+.animate-pop-in  { animation: pop-in 0.26s ease-out both; }
 .stagger { animation-delay: calc(var(--i, 0) * 45ms); }
 
-/* respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *, html { scroll-behavior: auto; }
   .animate-fade-in, .animate-pop-in { animation: none; }
 }
 
-/* nicer scrollbars (dark) */
-::-webkit-scrollbar { width: 10px; height: 10px; }
+/* ── Component primitives (encode the system once) ────────────────────────*/
+@layer components {
+  /* panel — the workhorse container */
+  .card {
+    background: color-mix(in srgb, var(--color-surface) 92%, transparent);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 1px 0 0 #ffffff0a inset, 0 8px 24px -12px #00000080;
+  }
+  .card-2 { background: var(--color-surface-2); border: 1px solid var(--color-line); border-radius: var(--radius-md); }
+
+  /* buttons */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    font-weight: 600; font-size: 0.875rem; line-height: 1;
+    border-radius: var(--radius-sm); padding: 0.625rem 1rem;
+    transition: background-color .15s, border-color .15s, color .15s, transform .08s, box-shadow .15s;
+    cursor: pointer; white-space: nowrap;
+  }
+  .btn:active { transform: translateY(0.5px); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .btn-primary {
+    background: var(--color-accent); color: var(--color-accent-ink);
+    box-shadow: 0 1px 0 0 #ffffff33 inset, 0 6px 16px -8px color-mix(in srgb, var(--color-accent) 70%, transparent);
+  }
+  .btn-primary:hover:not(:disabled) { background: var(--color-accent-hover); }
+
+  .btn-ghost {
+    background: var(--color-surface-2); color: var(--color-ink-muted);
+    border: 1px solid var(--color-line);
+  }
+  .btn-ghost:hover:not(:disabled) { color: var(--color-ink); border-color: var(--color-line-strong); background: var(--color-surface-3); }
+
+  /* inputs */
+  .input {
+    width: 100%; background: var(--color-surface-2);
+    border: 1px solid var(--color-line); border-radius: var(--radius-sm);
+    padding: 0.625rem 0.875rem; font-size: 0.875rem; color: var(--color-ink);
+    transition: border-color .15s, box-shadow .15s, background-color .15s;
+  }
+  .input::placeholder { color: var(--color-ink-faint); }
+  .input:focus {
+    outline: none; border-color: color-mix(in srgb, var(--color-accent) 60%, transparent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 22%, transparent);
+    background: var(--color-surface-3);
+  }
+
+  /* small label chip */
+  .chip {
+    display: inline-flex; align-items: center; gap: 0.3rem;
+    font-size: 0.7rem; font-weight: 600; letter-spacing: 0.02em;
+    padding: 0.2rem 0.55rem; border-radius: 9999px;
+    background: var(--color-surface-3); color: var(--color-ink-muted);
+    border: 1px solid var(--color-line);
+  }
+
+  /* section eyebrow label */
+  .eyebrow {
+    font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--color-ink-faint);
+  }
+
+  /* subtle divider */
+  .hr { height: 1px; background: var(--color-line); border: 0; }
+}
+
+/* ── Scrollbars ───────────────────────────────────────────────────────────*/
+::-webkit-scrollbar { width: 11px; height: 11px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: #374151; border-radius: 9999px; border: 2px solid transparent; background-clip: content-box; }
-::-webkit-scrollbar-thumb:hover { background: #4b5563; background-clip: content-box; }
+::-webkit-scrollbar-thumb {
+  background: var(--color-line-strong); border-radius: 9999px;
+  border: 3px solid transparent; background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover { background: #ffffff38; background-clip: content-box; }
+
+/* focus-visible ring for keyboard users everywhere */
+:focus-visible { outline: 2px solid color-mix(in srgb, var(--color-accent) 70%, transparent); outline-offset: 2px; }

@@ -64,11 +64,11 @@ export function PokemonDetail({ pokemon, onClose }: Props) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm" onClick={onClose}>
-      <div className="relative bg-gray-900 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto border border-gray-700" onClick={e => e.stopPropagation()}>
+      <div className="relative bg-surface-2 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto border border-line" onClick={e => e.stopPropagation()}>
 
         {/* Header */}
         <div className="relative h-48 rounded-t-3xl flex items-end px-6 pb-4" style={{ background: `linear-gradient(135deg, ${primaryColor}55, ${primaryColor}22)` }}>
-          <button onClick={onClose} className="absolute top-4 right-4 text-gray-400 hover:text-white text-2xl leading-none">×</button>
+          <button onClick={onClose} className="absolute top-4 right-4 text-ink-muted hover:text-white text-2xl leading-none">×</button>
 
           {shinyArt && (
             <button
@@ -77,7 +77,7 @@ export function PokemonDetail({ pokemon, onClose }: Props) {
               className={`absolute top-4 right-12 text-xs font-bold px-2 py-0.5 rounded-full border transition-colors ${
                 shiny
                   ? 'bg-yellow-400/20 border-yellow-500 text-yellow-300'
-                  : 'bg-gray-800/60 border-gray-600 text-gray-400 hover:text-yellow-300 hover:border-yellow-600'
+                  : 'bg-surface/60 border-line-strong text-ink-muted hover:text-yellow-300 hover:border-yellow-600'
               }`}
             >
               ✦ Shiny
@@ -90,7 +90,7 @@ export function PokemonDetail({ pokemon, onClose }: Props) {
             className={`absolute right-6 bottom-0 w-40 h-40 object-contain drop-shadow-2xl transition-all duration-300 ${shiny ? 'drop-shadow-[0_0_24px_rgba(250,204,21,0.45)]' : ''}`}
           />
           <div>
-            <p className="text-gray-400 text-sm font-mono">#{String(pokemon.id).padStart(4, '0')}</p>
+            <p className="text-ink-muted text-sm font-mono">#{String(pokemon.id).padStart(4, '0')}</p>
             <h2 className="text-3xl font-bold text-white capitalize">{pokemon.name.replace(/-/g, ' ')}</h2>
             <div className="flex gap-2 mt-1">{pokemon.types.map(t => <TypeBadge key={t} type={t} />)}</div>
           </div>
@@ -99,24 +99,24 @@ export function PokemonDetail({ pokemon, onClose }: Props) {
         <div className="p-6 space-y-6">
           {/* Quick info */}
           <div className="grid grid-cols-3 gap-3 text-center">
-            <div className="bg-gray-800 rounded-xl p-3"><p className="text-xs text-gray-400">Height</p><p className="text-white font-bold">{(pokemon.height / 10).toFixed(1)}m</p></div>
-            <div className="bg-gray-800 rounded-xl p-3"><p className="text-xs text-gray-400">Weight</p><p className="text-white font-bold">{(pokemon.weight / 10).toFixed(1)}kg</p></div>
-            <div className="bg-gray-800 rounded-xl p-3"><p className="text-xs text-gray-400">BST</p><p className="text-white font-bold">{totalBase}</p></div>
+            <div className="bg-surface rounded-xl p-3"><p className="text-xs text-ink-muted">Height</p><p className="text-white font-bold">{(pokemon.height / 10).toFixed(1)}m</p></div>
+            <div className="bg-surface rounded-xl p-3"><p className="text-xs text-ink-muted">Weight</p><p className="text-white font-bold">{(pokemon.weight / 10).toFixed(1)}kg</p></div>
+            <div className="bg-surface rounded-xl p-3"><p className="text-xs text-ink-muted">BST</p><p className="text-white font-bold">{totalBase}</p></div>
           </div>
 
           {/* Abilities */}
           <div>
-            <h3 className="text-gray-400 text-xs uppercase font-bold tracking-wider mb-2">Abilities</h3>
+            <h3 className="text-ink-muted text-xs uppercase font-bold tracking-wider mb-2">Abilities</h3>
             <div className="space-y-2">
               {pokemon.abilities.map(a => (
-                <div key={a.name} className={`px-3 py-2 rounded-xl ${a.isHidden ? 'bg-purple-900/30 border border-purple-700/50' : 'bg-gray-800 border border-gray-700'}`}>
+                <div key={a.name} className={`px-3 py-2 rounded-xl ${a.isHidden ? 'bg-purple-900/30 border border-purple-700/50' : 'bg-surface border border-line'}`}>
                   <div className="flex items-center gap-2">
                     <span className={`text-sm font-semibold capitalize ${a.isHidden ? 'text-purple-200' : 'text-white'}`}>
                       {a.name.replace(/-/g, ' ')}
                     </span>
                     {a.isHidden && <span className="text-xs text-purple-400 bg-purple-900/60 px-1.5 py-0.5 rounded font-bold">HA</span>}
                   </div>
-                  <p className={`text-xs mt-0.5 leading-relaxed ${abilityEffects[a.name] ? 'text-gray-400' : 'text-gray-600 animate-pulse'}`}>
+                  <p className={`text-xs mt-0.5 leading-relaxed ${abilityEffects[a.name] ? 'text-ink-muted' : 'text-ink-faint animate-pulse'}`}>
                     {abilityEffects[a.name] ?? 'Loading…'}
                   </p>
                 </div>
@@ -126,7 +126,7 @@ export function PokemonDetail({ pokemon, onClose }: Props) {
 
           {/* Base Stats */}
           <div>
-            <h3 className="text-gray-400 text-xs uppercase font-bold tracking-wider mb-3">Base Stats</h3>
+            <h3 className="text-ink-muted text-xs uppercase font-bold tracking-wider mb-3">Base Stats</h3>
             <div className="space-y-2">{pokemon.stats.map(s => <StatBar key={s.name} name={s.name} value={s.base} />)}</div>
           </div>
 
@@ -134,7 +134,7 @@ export function PokemonDetail({ pokemon, onClose }: Props) {
           <div className="space-y-3">
             {weaknesses.length > 0 && (
               <div>
-                <h3 className="text-gray-400 text-xs uppercase font-bold tracking-wider mb-2">Weak to</h3>
+                <h3 className="text-ink-muted text-xs uppercase font-bold tracking-wider mb-2">Weak to</h3>
                 <div className="flex flex-wrap gap-1.5">
                   {weaknesses.map(([type, mult]) => (
                     <span key={type} className="flex items-center gap-0.5">
@@ -147,7 +147,7 @@ export function PokemonDetail({ pokemon, onClose }: Props) {
             )}
             {resistances.length > 0 && (
               <div>
-                <h3 className="text-gray-400 text-xs uppercase font-bold tracking-wider mb-2">Resists</h3>
+                <h3 className="text-ink-muted text-xs uppercase font-bold tracking-wider mb-2">Resists</h3>
                 <div className="flex flex-wrap gap-1.5">
                   {resistances.map(([type, mult]) => (
                     <span key={type} className="flex items-center gap-0.5">
@@ -160,12 +160,12 @@ export function PokemonDetail({ pokemon, onClose }: Props) {
             )}
             {immunities.length > 0 && (
               <div>
-                <h3 className="text-gray-400 text-xs uppercase font-bold tracking-wider mb-2">Immune to</h3>
+                <h3 className="text-ink-muted text-xs uppercase font-bold tracking-wider mb-2">Immune to</h3>
                 <div className="flex flex-wrap gap-1.5">
                   {immunities.map(([type]) => (
                     <span key={type} className="flex items-center gap-0.5">
                       <TypeBadge type={type} size="sm" />
-                      <span className="text-xs text-gray-400 font-bold">×0</span>
+                      <span className="text-xs text-ink-muted font-bold">×0</span>
                     </span>
                   ))}
                 </div>
@@ -181,8 +181,8 @@ export function PokemonDetail({ pokemon, onClose }: Props) {
               added
                 ? 'bg-green-600 cursor-default'
                 : championsIneligible
-                  ? 'bg-gray-700 opacity-60 cursor-not-allowed'
-                  : 'bg-red-600 hover:bg-red-500 disabled:opacity-40 disabled:cursor-not-allowed'
+                  ? 'bg-surface-3 opacity-60 cursor-not-allowed'
+                  : 'bg-accent hover:bg-accent-hover disabled:opacity-40 disabled:cursor-not-allowed'
             }`}
           >
             {added

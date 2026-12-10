@@ -76,9 +76,9 @@ export function MemberCard({ member, teamId, format }: Props) {
   const roleIsValid   = eligibleRoles.includes(member.role);
 
   return (
-    <div className={`bg-gray-800/80 rounded-2xl border overflow-hidden transition-all duration-200 hover:shadow-xl hover:shadow-black/40 hover:-translate-y-0.5 ${eligible ? 'border-gray-700' : 'border-red-700/60'}`}>
+    <div className={`bg-surface/80 rounded-2xl border overflow-hidden transition-all duration-200 hover:shadow-xl hover:shadow-black/40 hover:-translate-y-0.5 ${eligible ? 'border-line' : 'border-red-700/60'}`}>
       {/* Header */}
-      <div className="flex items-center gap-3 p-3 border-b border-gray-700/60 bg-gray-800">
+      <div className="flex items-center gap-3 p-3 border-b border-line/60 bg-surface">
         <img src={artwork ?? ''} alt={member.pokemon.name} className="w-12 h-12 object-contain" />
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-1.5">
@@ -98,12 +98,12 @@ export function MemberCard({ member, teamId, format }: Props) {
         <div className="flex flex-col items-end gap-1.5">
           <button
             onClick={() => removeMember(teamId, member.id)}
-            className="text-gray-500 hover:text-red-400 text-lg leading-none transition-colors"
+            className="text-ink-faint hover:text-red-400 text-lg leading-none transition-colors"
             title="Remove"
           >×</button>
           <button
             onClick={copyShowdown}
-            className="text-gray-600 hover:text-indigo-400 text-xs leading-none transition-colors"
+            className="text-ink-faint hover:text-accent text-xs leading-none transition-colors"
             title="Copy Showdown export"
           >⎘</button>
         </div>
@@ -115,7 +115,7 @@ export function MemberCard({ member, teamId, format }: Props) {
           placeholder="Nickname"
           value={member.nickname}
           onChange={e => patch({ nickname: e.target.value })}
-          className="w-full bg-gray-900 border border-gray-700 rounded-lg px-2 py-1.5 text-white placeholder-gray-600 focus:outline-none focus:border-red-500 transition-colors"
+          className="w-full bg-surface-2 border border-line rounded-lg px-2 py-1.5 text-white placeholder-ink-faint focus:outline-none focus:border-accent transition-colors"
         />
 
         {/* Role selector — eligible roles grouped first */}
@@ -123,7 +123,7 @@ export function MemberCard({ member, teamId, format }: Props) {
           <select
             value={member.role}
             onChange={e => patch({ role: e.target.value as VGCRole })}
-            className="w-full bg-gray-900 border border-gray-700 rounded-lg px-2 py-1.5 text-white focus:outline-none focus:border-red-500 transition-colors"
+            className="w-full bg-surface-2 border border-line rounded-lg px-2 py-1.5 text-white focus:outline-none focus:border-accent transition-colors"
           >
             {eligibleRoles.length > 0 && (
               <optgroup label="✦ Fits this Pokémon">
@@ -138,7 +138,7 @@ export function MemberCard({ member, teamId, format }: Props) {
           </select>
           {member.role && (
             <p
-              className={`mt-0.5 pl-0.5 ${roleIsValid ? 'text-green-600' : eligibleRoles.length > 0 ? 'text-yellow-600' : 'text-gray-600'}`}
+              className={`mt-0.5 pl-0.5 ${roleIsValid ? 'text-green-600' : eligibleRoles.length > 0 ? 'text-yellow-600' : 'text-ink-faint'}`}
               style={{ fontSize: '10px' }}
             >
               {roleIsValid
@@ -155,7 +155,7 @@ export function MemberCard({ member, teamId, format }: Props) {
           <select
             value={member.nature}
             onChange={e => patch({ nature: e.target.value as TeamMember['nature'] })}
-            className="bg-gray-900 border border-gray-700 rounded-lg px-2 py-1.5 text-white focus:outline-none focus:border-red-500 transition-colors"
+            className="bg-surface-2 border border-line rounded-lg px-2 py-1.5 text-white focus:outline-none focus:border-accent transition-colors"
           >
             {NATURES.map(n => <option key={n} value={n}>{n}</option>)}
           </select>
@@ -164,7 +164,7 @@ export function MemberCard({ member, teamId, format }: Props) {
           <select
             value={member.ability}
             onChange={e => patch({ ability: e.target.value })}
-            className="bg-gray-900 border border-gray-700 rounded-lg px-2 py-1.5 text-white capitalize focus:outline-none focus:border-red-500 transition-colors"
+            className="bg-surface-2 border border-line rounded-lg px-2 py-1.5 text-white capitalize focus:outline-none focus:border-accent transition-colors"
           >
             {member.pokemon.abilities.map(a => (
               <option key={a.name} value={a.name}>
@@ -176,7 +176,7 @@ export function MemberCard({ member, teamId, format }: Props) {
 
         {/* Ability description */}
         <p
-          className={`pl-1 leading-relaxed transition-all duration-300 ${abilityDesc ? 'text-gray-500' : 'text-gray-700 animate-pulse'}`}
+          className={`pl-1 leading-relaxed transition-all duration-300 ${abilityDesc ? 'text-ink-faint' : 'text-ink-faint animate-pulse'}`}
           style={{ fontSize: '10px', minHeight: '14px' }}
         >
           {abilityDesc || (member.ability ? 'Loading ability…' : '')}
@@ -187,7 +187,7 @@ export function MemberCard({ member, teamId, format }: Props) {
           placeholder="Held item"
           value={member.item}
           onChange={e => patch({ item: e.target.value })}
-          className="w-full bg-gray-900 border border-gray-700 rounded-lg px-2 py-1.5 text-white placeholder-gray-600 focus:outline-none focus:border-red-500 transition-colors"
+          className="w-full bg-surface-2 border border-line rounded-lg px-2 py-1.5 text-white placeholder-ink-faint focus:outline-none focus:border-accent transition-colors"
         />
 
         {/* Tera Type */}
@@ -195,7 +195,7 @@ export function MemberCard({ member, teamId, format }: Props) {
           placeholder="Tera Type"
           value={member.teraType}
           onChange={e => patch({ teraType: e.target.value })}
-          className="w-full bg-gray-900 border border-gray-700 rounded-lg px-2 py-1.5 text-white placeholder-gray-600 capitalize focus:outline-none focus:border-red-500 transition-colors"
+          className="w-full bg-surface-2 border border-line rounded-lg px-2 py-1.5 text-white placeholder-ink-faint capitalize focus:outline-none focus:border-accent transition-colors"
         />
 
         {/* Moves */}
@@ -212,11 +212,11 @@ export function MemberCard({ member, teamId, format }: Props) {
         </div>
 
         {/* EV / IV Editor */}
-        <div className="pt-1 border-t border-gray-700/60">
+        <div className="pt-1 border-t border-line/60">
           <div className="flex items-center justify-between mb-1.5">
-            <span className="text-gray-500 uppercase tracking-wider font-bold" style={{ fontSize: '10px' }}>EVs / IVs</span>
+            <span className="text-ink-faint uppercase tracking-wider font-bold" style={{ fontSize: '10px' }}>EVs / IVs</span>
             <span
-              className={`font-mono font-bold transition-colors ${evRemaining < 0 ? 'text-red-400' : evRemaining === 0 ? 'text-green-400' : 'text-gray-500'}`}
+              className={`font-mono font-bold transition-colors ${evRemaining < 0 ? 'text-red-400' : evRemaining === 0 ? 'text-green-400' : 'text-ink-faint'}`}
               style={{ fontSize: '10px' }}
             >
               {evRemaining} EVs left
@@ -232,17 +232,17 @@ export function MemberCard({ member, teamId, format }: Props) {
               return (
                 <div key={key} className="flex flex-col gap-0.5">
                   <div className="flex items-center justify-between">
-                    <span className={`font-bold ${isUp ? 'text-red-400' : isDown ? 'text-blue-400' : 'text-gray-500'}`} style={{ fontSize: '9px' }}>{label}</span>
-                    <span className="text-gray-200 font-mono" style={{ fontSize: '9px' }}>{calc}</span>
+                    <span className={`font-bold ${isUp ? 'text-red-400' : isDown ? 'text-blue-400' : 'text-ink-faint'}`} style={{ fontSize: '9px' }}>{label}</span>
+                    <span className="text-ink font-mono" style={{ fontSize: '9px' }}>{calc}</span>
                   </div>
                   <input type="number" min={0} max={252} step={4} value={member.evs[key]}
                     onChange={e => setEV(key, e.target.value)}
-                    className="w-full bg-gray-900 border border-gray-700 rounded px-1 text-white text-center font-mono focus:outline-none focus:border-red-500"
+                    className="w-full bg-surface-2 border border-line rounded px-1 text-white text-center font-mono focus:outline-none focus:border-accent"
                     style={{ fontSize: '11px', height: '22px' }}
                   />
                   <input type="number" min={0} max={31} value={member.ivs[key]}
                     onChange={e => setIV(key, e.target.value)}
-                    className={`w-full bg-gray-900 border rounded px-1 text-center font-mono focus:outline-none focus:border-red-500 ${ivNonStandard ? 'border-yellow-700 text-yellow-400' : 'border-gray-700 text-gray-600'}`}
+                    className={`w-full bg-surface-2 border rounded px-1 text-center font-mono focus:outline-none focus:border-accent ${ivNonStandard ? 'border-yellow-700 text-yellow-400' : 'border-line text-ink-faint'}`}
                     style={{ fontSize: '10px', height: '18px' }}
                   />
                 </div>
@@ -258,7 +258,7 @@ export function MemberCard({ member, teamId, format }: Props) {
         {!isChampions && (
           <label className="flex items-center gap-2 cursor-pointer pt-1">
             <input type="checkbox" checked={member.isRestricted} onChange={e => patch({ isRestricted: e.target.checked })} className="accent-red-500" />
-            <span className="text-gray-400">Restricted Legendary</span>
+            <span className="text-ink-muted">Restricted Legendary</span>
           </label>
         )}
       </div>

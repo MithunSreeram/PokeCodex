@@ -90,13 +90,13 @@ function PokemonSearchBox({ onAdd, format, disabled }: SearchBoxProps) {
             onFocus={() => { loadNames(); if (query.length >= 2) setOpen(true); }}
             placeholder={isChampions ? 'Search Champions roster…' : 'Add Pokémon by name (e.g. flutter-mane)'}
             disabled={disabled || adding}
-            className="w-full bg-gray-800 border border-gray-700 rounded-xl px-4 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-red-500 transition-colors disabled:opacity-50"
+            className="w-full bg-surface border border-line rounded-xl px-4 py-2.5 text-sm text-white placeholder-ink-faint focus:outline-none focus:border-accent transition-colors disabled:opacity-50"
           />
 
           {showDropdown && (
-            <div className="absolute z-50 top-full left-0 right-0 mt-1 bg-gray-800 border border-gray-600/80 rounded-xl shadow-2xl overflow-hidden">
+            <div className="absolute z-50 top-full left-0 right-0 mt-1 bg-surface border border-line-strong/80 rounded-xl shadow-2xl overflow-hidden">
               {namesLoading ? (
-                <div className="flex items-center gap-2 px-4 py-3 text-gray-500 text-sm">
+                <div className="flex items-center gap-2 px-4 py-3 text-ink-faint text-sm">
                   <Spinner size={3} /> Loading Pokémon list…
                 </div>
               ) : suggestions.length > 0 ? (
@@ -105,13 +105,13 @@ function PokemonSearchBox({ onAdd, format, disabled }: SearchBoxProps) {
                     key={name}
                     type="button"
                     onMouseDown={() => handleSelect(name)}
-                    className="w-full text-left px-4 py-2.5 text-sm text-gray-200 hover:bg-gray-700 hover:text-white transition-colors capitalize"
+                    className="w-full text-left px-4 py-2.5 text-sm text-ink hover:bg-surface-3 hover:text-white transition-colors capitalize"
                   >
                     {name.replace(/-/g, ' ')}
                   </button>
                 ))
               ) : (
-                <div className="px-4 py-3 text-xs text-gray-500">
+                <div className="px-4 py-3 text-xs text-ink-faint">
                   No {isChampions ? 'Champions-eligible' : ''} Pokémon matching "{query}"
                 </div>
               )}
@@ -122,7 +122,7 @@ function PokemonSearchBox({ onAdd, format, disabled }: SearchBoxProps) {
         <button
           type="submit"
           disabled={adding || disabled}
-          className="px-5 py-2.5 bg-red-600 hover:bg-red-500 disabled:opacity-50 rounded-xl text-sm font-bold transition-colors flex items-center gap-2 shrink-0"
+          className="px-5 py-2.5 bg-accent hover:bg-accent-hover disabled:opacity-50 rounded-xl text-sm font-bold transition-colors flex items-center gap-2 shrink-0"
         >
           {adding ? <Spinner size={4} /> : 'Add'}
         </button>
@@ -162,24 +162,24 @@ export function TeamBuilderPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-950 text-white">
+    <div className="min-h-screen bg-bg text-white">
       <div className="max-w-7xl mx-auto px-4 py-8 flex gap-6 flex-col lg:flex-row">
 
         {/* Sidebar */}
         <aside className="lg:w-64 space-y-4 shrink-0">
-          <div className="bg-gray-800/80 rounded-2xl p-4 border border-gray-700 shadow-lg">
-            <h2 className="text-sm font-bold text-gray-300 mb-3">New Team</h2>
+          <div className="bg-surface/80 rounded-2xl p-4 border border-line shadow-lg">
+            <h2 className="text-sm font-bold text-ink mb-3">New Team</h2>
             <form onSubmit={handleCreateTeam} className="space-y-2">
               <div className="flex gap-2">
                 <input
                   value={newTeamName}
                   onChange={e => setNewTeamName(e.target.value)}
                   placeholder="Team name"
-                  className="flex-1 bg-gray-900 border border-gray-700 rounded-lg px-3 py-1.5 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-red-500 transition-colors"
+                  className="flex-1 bg-surface-2 border border-line rounded-lg px-3 py-1.5 text-sm text-white placeholder-ink-faint focus:outline-none focus:border-accent transition-colors"
                 />
                 <button
                   type="submit"
-                  className="px-3 py-1.5 bg-red-600 hover:bg-red-500 rounded-lg text-sm font-bold transition-colors"
+                  className="px-3 py-1.5 bg-accent hover:bg-accent-hover rounded-lg text-sm font-bold transition-colors"
                 >
                   +
                 </button>
@@ -190,8 +190,8 @@ export function TeamBuilderPage() {
                   onClick={() => setNewTeamFormat('VGC 2025 Series 2')}
                   className={`flex-1 py-1.5 rounded-lg text-xs font-bold transition-colors ${
                     newTeamFormat === 'VGC 2025 Series 2'
-                      ? 'bg-red-600 text-white'
-                      : 'bg-gray-700 text-gray-400 hover:text-white'
+                      ? 'bg-accent text-white'
+                      : 'bg-surface-3 text-ink-muted hover:text-white'
                   }`}
                 >
                   VGC 2025
@@ -202,7 +202,7 @@ export function TeamBuilderPage() {
                   className={`flex-1 py-1.5 rounded-lg text-xs font-bold transition-colors ${
                     newTeamFormat === 'Pokémon Champions'
                       ? 'bg-blue-600 text-white'
-                      : 'bg-gray-700 text-gray-400 hover:text-white'
+                      : 'bg-surface-3 text-ink-muted hover:text-white'
                   }`}
                 >
                   Champions
@@ -212,29 +212,29 @@ export function TeamBuilderPage() {
           </div>
 
           {teams.length > 0 && (
-            <div className="bg-gray-800/80 rounded-2xl p-4 border border-gray-700 shadow-lg">
-              <h2 className="text-sm font-bold text-gray-300 mb-3">My Teams</h2>
+            <div className="bg-surface/80 rounded-2xl p-4 border border-line shadow-lg">
+              <h2 className="text-sm font-bold text-ink mb-3">My Teams</h2>
               <div className="space-y-1.5">
                 {teams.map(t => (
                   <div
                     key={t.id}
                     className={`flex items-center gap-2 px-3 py-2 rounded-xl cursor-pointer transition-all duration-150 ${
                       t.id === activeTeamId
-                        ? 'bg-red-600/20 border border-red-600/50 text-white'
-                        : 'hover:bg-gray-700/60 text-gray-400 border border-transparent'
+                        ? 'bg-accent/20 border border-red-600/50 text-white'
+                        : 'hover:bg-surface-3/60 text-ink-muted border border-transparent'
                     }`}
                     onClick={() => setActiveTeam(t.id)}
                   >
                     <div className="flex-1 min-w-0">
                       <p className="text-sm font-medium truncate">{t.name}</p>
-                      <p className="text-xs text-gray-600 truncate">
+                      <p className="text-xs text-ink-faint truncate">
                         {t.format === 'Pokémon Champions' ? 'Champions' : 'VGC 2025'}
                       </p>
                     </div>
-                    <span className="text-xs text-gray-500 shrink-0">{t.members.length}/6</span>
+                    <span className="text-xs text-ink-faint shrink-0">{t.members.length}/6</span>
                     <button
                       onClick={e => { e.stopPropagation(); handleDeleteTeam(t.id, t.name); }}
-                      className="text-gray-600 hover:text-red-400 text-sm transition-colors"
+                      className="text-ink-faint hover:text-red-400 text-sm transition-colors"
                       title="Delete team"
                     >
                       ×
@@ -249,7 +249,7 @@ export function TeamBuilderPage() {
         {/* Main */}
         <main className="flex-1 space-y-5 min-w-0">
           {!activeTeam ? (
-            <div className="flex flex-col items-center justify-center h-64 text-gray-500 gap-3">
+            <div className="flex flex-col items-center justify-center h-64 text-ink-faint gap-3">
               <p className="text-lg">No team selected.</p>
               <p className="text-sm">Create a team from the sidebar to get started.</p>
             </div>
@@ -258,7 +258,7 @@ export function TeamBuilderPage() {
               <div className="flex items-center justify-between">
                 <div>
                   <h1 className="text-2xl font-bold">{activeTeam.name}</h1>
-                  <p className="text-sm text-gray-400">
+                  <p className="text-sm text-ink-muted">
                     {activeTeam.format} · {activeTeam.members.length}/6
                   </p>
                 </div>
@@ -275,7 +275,7 @@ export function TeamBuilderPage() {
                 {Array.from({ length: 6 - activeTeam.members.length }).map((_, i) => (
                   <div
                     key={`empty-${i}`}
-                    className="rounded-2xl border-2 border-dashed border-gray-800 h-40 flex items-center justify-center text-gray-700 text-sm hover:border-gray-700 transition-colors"
+                    className="rounded-2xl border-2 border-dashed border-line h-40 flex items-center justify-center text-ink-faint text-sm hover:border-line transition-colors"
                   >
                     Empty slot
                   </div>
@@ -288,7 +288,7 @@ export function TeamBuilderPage() {
         {/* Analysis */}
         {activeTeam && (
           <aside className="lg:w-72 shrink-0">
-            <h2 className="text-sm font-bold text-gray-300 mb-3">Team Analysis</h2>
+            <h2 className="text-sm font-bold text-ink mb-3">Team Analysis</h2>
             <TeamAnalysisPanel team={activeTeam} />
           </aside>
         )}

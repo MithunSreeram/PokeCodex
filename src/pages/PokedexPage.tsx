@@ -60,24 +60,36 @@ export function PokedexPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-950 text-white">
+    <div className="min-h-screen" style={{ color: 'var(--color-ink)' }}>
       {/* Hero */}
-      <div className="bg-gradient-to-b from-red-900/30 to-gray-950 py-10 px-4 text-center">
-        <h1 className="text-4xl font-bold tracking-tight">
-          <span className="text-red-500">Poke</span>Codex
-        </h1>
-        <p className="text-gray-400 mt-1">Competitive-grade Pokédex for champion players</p>
+      <div className="relative overflow-hidden">
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{ background: 'radial-gradient(600px 240px at 50% -40%, color-mix(in srgb, var(--color-accent) 18%, transparent), transparent 70%)' }}
+        />
+        <div className="relative max-w-7xl mx-auto px-5 pt-14 pb-10 text-center">
+          <span className="eyebrow">Competitive dex · VGC 2025 &amp; Champions</span>
+          <h1 className="mt-3 text-5xl font-bold tracking-tight" style={{ color: 'var(--color-ink)' }}>
+            PokeCodex
+          </h1>
+          <p className="mt-2 text-[15px]" style={{ color: 'var(--color-ink-muted)' }}>
+            A tournament-grade Pokédex — stats, abilities and matchups built for team building.
+          </p>
+        </div>
       </div>
 
       {/* Controls */}
-      <div className="sticky top-14 z-40 bg-gray-950/95 backdrop-blur border-b border-gray-800 px-4 py-3">
+      <div
+        className="sticky top-14 z-40 px-4 py-3 border-b"
+        style={{ borderColor: 'var(--color-line)', background: 'color-mix(in srgb, var(--color-bg) 78%, transparent)', backdropFilter: 'blur(12px)' }}
+      >
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row gap-3">
           <input
             type="text"
             value={query}
             onChange={e => setQuery(e.target.value)}
             placeholder="Search by name or ID..."
-            className="flex-1 bg-gray-800 border border-gray-700 rounded-xl px-4 py-2 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-red-500 transition-colors"
+            className="flex-1 bg-surface border border-line rounded-xl px-4 py-2 text-sm text-white placeholder-ink-faint focus:outline-none focus:border-accent transition-colors"
           />
           <div className="flex gap-1 flex-wrap items-center">
             {/* Champions filter toggle */}
@@ -86,13 +98,13 @@ export function PokedexPage() {
               className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all duration-150 border ${
                 championsOnly
                   ? 'bg-blue-600 border-blue-500 text-white shadow-sm shadow-blue-900/40'
-                  : 'bg-gray-800 border-gray-700 text-gray-400 hover:text-white'
+                  : 'bg-surface border-line text-ink-muted hover:text-white'
               }`}
             >
               Champions
             </button>
 
-            <div className="w-px h-5 bg-gray-700 mx-0.5" />
+            <div className="w-px h-5 bg-surface-3 mx-0.5" />
 
             {GENERATIONS.map(g => (
               <button
@@ -100,8 +112,8 @@ export function PokedexPage() {
                 onClick={() => { setGen(g.value); setQuery(''); }}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors ${
                   gen === g.value
-                    ? 'bg-red-600 text-white'
-                    : 'bg-gray-800 text-gray-400 hover:text-white'
+                    ? 'bg-accent text-white'
+                    : 'bg-surface text-ink-muted hover:text-white'
                 }`}
               >
                 {g.label}
@@ -116,12 +128,12 @@ export function PokedexPage() {
         {loading ? (
           <div className="flex flex-col items-center gap-4 py-20">
             <Spinner size={12} />
-            <p className="text-gray-500">Loading Pokémon...</p>
+            <p className="text-ink-faint">Loading Pokémon...</p>
           </div>
         ) : (
           <>
             <div className="flex items-center gap-2 mb-4">
-              <p className="text-gray-500 text-sm">{filtered.length} Pokémon</p>
+              <p className="text-ink-faint text-sm">{filtered.length} Pokémon</p>
               {championsOnly && (
                 <span className="text-xs bg-blue-600/20 text-blue-400 border border-blue-700/40 px-2 py-0.5 rounded-full font-bold">
                   Champions roster
@@ -134,7 +146,7 @@ export function PokedexPage() {
               ))}
             </div>
             {filtered.length === 0 && !loading && (
-              <div className="text-center py-20 text-gray-500">
+              <div className="text-center py-20 text-ink-faint">
                 {query
                   ? `No Pokémon found for "${query}"`
                   : championsOnly
