@@ -3,3 +3,41 @@
 :root {
   color-scheme: light dark;
 }
+
+/* ── Smooth UI layer ─────────────────────────────────────────────────── */
+html { scroll-behavior: smooth; }
+
+* {
+  /* gentle default easing for color/background/border/transform changes */
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pop-in {
+  0%   { opacity: 0; transform: scale(0.96); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@keyframes bar-grow {
+  from { width: 0; }
+}
+
+.animate-fade-in { animation: fade-in 0.35s ease-out both; }
+.animate-pop-in  { animation: pop-in 0.25s ease-out both; }
+
+/* stagger helper: add inline style --i for index */
+.stagger { animation-delay: calc(var(--i, 0) * 45ms); }
+
+/* respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, html { scroll-behavior: auto; }
+  .animate-fade-in, .animate-pop-in { animation: none; }
+}
+
+/* nicer scrollbars (dark) */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #374151; border-radius: 9999px; border: 2px solid transparent; background-clip: content-box; }
+::-webkit-scrollbar-thumb:hover { background: #4b5563; background-clip: content-box; }

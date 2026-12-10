@@ -2,13 +2,56 @@ import axios from 'axios';
 
 const BASE = 'https://pokeapi.co/api/v2';
 const client = axios.create({ baseURL: BASE, timeout: 10000 });
-const cache = new Map<string, unknown>();
+
+// ── Two-tier cache: in-memory (fast) + localStorage (survives reloads) ────
+const CACHE_PREFIX = 'pokecodex-cache:';
+const CACHE_VERSION = 'v1';
+const memCache = new Map<string, unknown>();
+const inflight = new Map<string, Promise<unknown>>();
+
+function lsKey(path: string) { return `${CACHE_PREFIX}${CACHE_VERSION}:${path}`; }
+
+function readLS<T>(path: string): T | undefined {
+  try {
+    const raw = localStorage.getItem(lsKey(path));
+    return raw ? (JSON.parse(raw) as T) : undefined;
+  } catch { return undefined; }
+}
+
+function writeLS(path: string, data: unknown): void {
+  try { localStorage.setItem(lsKey(path), JSON.stringify(data)); }
+  catch { /* quota full or unavailable — memory cache still works */ }
+}
 
 async function get<T>(path: string): Promise<T> {
-  if (cache.has(path)) return cache.get(path) as T;
-  const { data } = await client.get<T>(path);
-  cache.set(path, data);
-  return data;
+  if (memCache.has(path)) return memCache.get(path) as T;
+
+  const persisted = readLS<T>(path);
+  if (persisted !== undefined) { memCache.set(path, persisted); return persisted; }
+
+  // De-duplicate concurrent requests for the same path
+  const existing = inflight.get(path);
+  if (existing) return existing as Promise<T>;
+
+  const req = client.get<T>(path).then(({ data }) => {
+    memCache.set(path, data);
+    writeLS(path, data);
+    inflight.delete(path);
+    return data;
+  }).catch(err => { inflight.delete(path); throw err; });
+
+  inflight.set(path, req);
+  return req as Promise<T>;
+}
+
+/** Clear the persisted PokéAPI cache. */
+export function clearApiCache(): void {
+  memCache.clear();
+  try {
+    Object.keys(localStorage)
+      .filter(k => k.startsWith(CACHE_PREFIX))
+      .forEach(k => localStorage.removeItem(k));
+  } catch { /* ignore */ }
 }
 
 // ── Inline types (no cross-file imports) ──────────────────────────────────

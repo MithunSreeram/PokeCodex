@@ -9,6 +9,7 @@ A competitive-grade Pokédex and VGC Team Builder built for champion-level playe
 - **Pokédex** — Gen 1–9 browsing, search by name or ID, type badges, stat bars, type matchup breakdown
 - **VGC Team Builder** — multi-team management, role assignment, nature/ability/item/moves/tera type editor
 - **Team Analysis** — missing role warnings, speed tier chart, team-wide weakness matrix
+- **Battle Advisor** — add the Pokémon you expect to face; it infers their likely competitive sets and recommends which of your team to lead, with best-case damage % and speed checks
 - **Showdown Export** — one-click copy to Pokémon Showdown paste format
 - **Persistent teams** — teams are saved locally in your browser
 
@@ -52,6 +53,27 @@ npm run preview
 The output is placed in the `dist/` folder, ready to deploy to any static host (Vercel, Netlify, GitHub Pages, etc.).
 
 ---
+
+
+## Testing
+
+```bash
+npm test        # run the Vitest suite once
+npm run test:watch
+```
+
+Covers the competitive math: stat formula + natures, EV budget clamping, the type-effectiveness chart, and the Gen 8/9 damage calc (STAB, effectiveness, HP%).
+
+## Deployment (Vercel)
+
+This is a static Vite SPA, so it drops straight onto Vercel:
+
+1. Push to GitHub (done).
+2. On [vercel.com](https://vercel.com) → **New Project** → import this repo.
+3. Framework preset: **Vite** (auto-detected). Build `npm run build`, output `dist`. No env vars needed.
+4. Deploy. Every push to the default branch auto-deploys.
+
+`vercel.json` already handles SPA routing so `/battle-advisor` and `/team-builder` work on refresh and direct links.
 
 ## Usage Guide
 
