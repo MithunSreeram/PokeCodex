@@ -54,8 +54,8 @@ export function TeamAnalysisPanel({ team }: Props) {
   return (
     <div className="space-y-4">
       {/* Format Info */}
-      <div className={`rounded-2xl p-4 border ${isChampions ? 'bg-blue-950/40 border-blue-700/50' : 'bg-gray-800 border-gray-700'}`}>
-        <h3 className="text-xs text-gray-400 uppercase font-bold tracking-wider mb-2">Format</h3>
+      <div className={`rounded-2xl p-4 border ${isChampions ? 'bg-blue-950/40 border-blue-700/50' : 'bg-surface border-line'}`}>
+        <h3 className="text-xs text-ink-muted uppercase font-bold tracking-wider mb-2">Format</h3>
         <div className="flex items-center gap-2 flex-wrap">
           <p className="text-white font-semibold">{team.format}</p>
           {isChampions && (
@@ -110,15 +110,15 @@ export function TeamAnalysisPanel({ team }: Props) {
 
       {/* Calculated Speed Tiers */}
       {speedTiers.length > 0 && (
-        <div className="bg-gray-800 rounded-2xl p-4 border border-gray-700">
-          <h3 className="text-xs text-gray-400 uppercase font-bold tracking-wider mb-3">
-            Speed Tiers <span className="text-gray-600 normal-case font-normal">(Lv.50, with EVs)</span>
+        <div className="bg-surface rounded-2xl p-4 border border-line">
+          <h3 className="text-xs text-ink-muted uppercase font-bold tracking-wider mb-3">
+            Speed Tiers <span className="text-ink-faint normal-case font-normal">(Lv.50, with EVs)</span>
           </h3>
           <div className="space-y-1.5">
             {speedTiers.map(s => (
               <div key={s.name} className="flex items-center gap-2">
-                <span className="text-xs text-gray-300 capitalize w-28 truncate">{s.name.replace(/-/g, ' ')}</span>
-                <div className="flex-1 h-2 bg-gray-700 rounded-full overflow-hidden">
+                <span className="text-xs text-ink capitalize w-28 truncate">{s.name.replace(/-/g, ' ')}</span>
+                <div className="flex-1 h-2 bg-surface-3 rounded-full overflow-hidden">
                   <div
                     className="h-full bg-pink-400 rounded-full"
                     style={{ width: `${Math.min((s.spe / 350) * 100, 100)}%` }}
@@ -128,7 +128,7 @@ export function TeamAnalysisPanel({ team }: Props) {
               </div>
             ))}
           </div>
-          <p className="text-gray-600 text-xs mt-2">
+          <p className="text-ink-faint text-xs mt-2">
             Tailwind ×2 · Trick Room reverses order
           </p>
         </div>
@@ -136,8 +136,8 @@ export function TeamAnalysisPanel({ team }: Props) {
 
       {/* Team Weaknesses */}
       {Object.keys(weakMatrix).length > 0 && (
-        <div className="bg-gray-800 rounded-2xl p-4 border border-gray-700">
-          <h3 className="text-xs text-gray-400 uppercase font-bold tracking-wider mb-3">Team Weaknesses</h3>
+        <div className="bg-surface rounded-2xl p-4 border border-line">
+          <h3 className="text-xs text-ink-muted uppercase font-bold tracking-wider mb-3">Team Weaknesses</h3>
           <div className="flex flex-wrap gap-1.5">
             {Object.entries(weakMatrix)
               .sort((a, b) => b[1] - a[1])
@@ -160,8 +160,8 @@ export function TeamAnalysisPanel({ team }: Props) {
 
       {/* Offensive Coverage */}
       {offensiveTypes.length > 0 && (
-        <div className="bg-gray-800 rounded-2xl p-4 border border-gray-700">
-          <h3 className="text-xs text-gray-400 uppercase font-bold tracking-wider mb-3">Type Coverage</h3>
+        <div className="bg-surface rounded-2xl p-4 border border-line">
+          <h3 className="text-xs text-ink-muted uppercase font-bold tracking-wider mb-3">Type Coverage</h3>
           <div className="flex flex-wrap gap-1.5">
             {offensiveTypes.map(type => {
               const colors = TYPE_COLORS[type] ?? { bg: '#555', text: '#fff' };
@@ -183,7 +183,7 @@ export function TeamAnalysisPanel({ team }: Props) {
       {team.members.length > 0 && (
         <button
           onClick={copyShowdown}
-          className="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm transition-colors"
+          className="w-full py-2.5 rounded-xl bg-accent hover:bg-accent-hover text-white font-bold text-sm transition-colors"
         >
           Copy Showdown Export
         </button>
