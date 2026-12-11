@@ -84,27 +84,27 @@ function OpponentSearch({ onAdd, disabled }: { onAdd: (name: string) => Promise<
             onFocus={() => { loadNames(); if (query.length >= 2) setOpen(true); }}
             placeholder="Add an opponent Pokémon (e.g. incineroar)"
             disabled={disabled || adding}
-            className="w-full bg-gray-800 border border-gray-700 rounded-xl px-4 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-indigo-500 transition-colors disabled:opacity-50"
+            className="w-full bg-surface border border-line rounded-xl px-4 py-2.5 text-sm text-white placeholder-ink-faint focus:outline-none focus:border-accent transition-colors disabled:opacity-50"
           />
           {open && query.length >= 2 && (
-            <div className="absolute z-50 top-full left-0 right-0 mt-1 bg-gray-800 border border-gray-600/80 rounded-xl shadow-2xl overflow-hidden animate-fade-in">
+            <div className="absolute z-50 top-full left-0 right-0 mt-1 bg-surface border border-line-strong/80 rounded-xl shadow-2xl overflow-hidden animate-fade-in">
               {loading ? (
-                <div className="flex items-center gap-2 px-4 py-3 text-gray-500 text-sm"><Spinner size={3} /> Loading…</div>
+                <div className="flex items-center gap-2 px-4 py-3 text-ink-faint text-sm"><Spinner size={3} /> Loading…</div>
               ) : suggestions.length ? (
                 suggestions.map(n => (
                   <button key={n} type="button" onMouseDown={() => { setQuery(pretty(n)); submit(n); }}
-                    className="w-full text-left px-4 py-2.5 text-sm text-gray-200 hover:bg-gray-700 hover:text-white transition-colors capitalize">
+                    className="w-full text-left px-4 py-2.5 text-sm text-ink hover:bg-surface-3 hover:text-white transition-colors capitalize">
                     {pretty(n)}
                   </button>
                 ))
               ) : (
-                <div className="px-4 py-3 text-xs text-gray-500">No Pokémon matching "{query}"</div>
+                <div className="px-4 py-3 text-xs text-ink-faint">No Pokémon matching "{query}"</div>
               )}
             </div>
           )}
         </div>
         <button type="submit" disabled={adding || disabled}
-          className="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 rounded-xl text-sm font-bold transition-colors flex items-center gap-2 shrink-0">
+          className="px-5 py-2.5 bg-accent hover:bg-accent-hover disabled:opacity-50 rounded-xl text-sm font-bold transition-colors flex items-center gap-2 shrink-0">
           {adding ? <Spinner size={4} /> : 'Add'}
         </button>
       </form>
@@ -116,9 +116,9 @@ function OpponentSearch({ onAdd, disabled }: { onAdd: (name: string) => Promise<
 // ── Opponent card ─────────────────────────────────────────────────────────
 function OpponentCard({ opp, onRemove, index }: { opp: InferredOpponent; onRemove: () => void; index: number }) {
   return (
-    <div className="animate-fade-in stagger bg-gray-800/70 border border-gray-700 rounded-2xl p-3 relative" style={{ ['--i' as string]: index }}>
+    <div className="animate-fade-in stagger bg-surface/70 border border-line rounded-2xl p-3 relative" style={{ ['--i' as string]: index }}>
       <button onClick={onRemove} title="Remove"
-        className="absolute top-2 right-2 text-gray-600 hover:text-red-400 transition-colors text-lg leading-none">×</button>
+        className="absolute top-2 right-2 text-ink-faint hover:text-red-400 transition-colors text-lg leading-none">×</button>
       <div className="flex items-center gap-3">
         <img src={artwork(opp.pokemon)} alt={opp.pokemon.name} className="w-16 h-16 object-contain shrink-0" loading="lazy" />
         <div className="min-w-0">
@@ -126,12 +126,12 @@ function OpponentCard({ opp, onRemove, index }: { opp: InferredOpponent; onRemov
           <div className="flex gap-1 mt-1">{opp.pokemon.types.map(t => <TypeBadge key={t} type={t} size="sm" />)}</div>
         </div>
       </div>
-      <div className="mt-3 text-xs text-gray-400 space-y-1">
-        <p><span className="text-gray-500">Likely set:</span> {opp.nature} · <span className="text-indigo-300">{opp.role}</span></p>
-        <p className="text-gray-500">Spe {calcStat(opp.pokemon.stats.find(s => s.name==='speed')?.base ?? 0, opp.evs.spe, opp.ivs.spe, opp.nature,'spe')} · HP {getHP(opp.snapshot)}</p>
+      <div className="mt-3 text-xs text-ink-muted space-y-1">
+        <p><span className="text-ink-faint">Likely set:</span> {opp.nature} · <span className="text-accent">{opp.role}</span></p>
+        <p className="text-ink-faint">Spe {calcStat(opp.pokemon.stats.find(s => s.name==='speed')?.base ?? 0, opp.evs.spe, opp.ivs.spe, opp.nature,'spe')} · HP {getHP(opp.snapshot)}</p>
         <div className="flex flex-wrap gap-1 pt-1">
           {opp.moves.map(m => (
-            <span key={m.name} className="px-1.5 py-0.5 rounded bg-gray-900/70 border border-gray-700 text-[11px] text-gray-300">{m.name}</span>
+            <span key={m.name} className="px-1.5 py-0.5 rounded bg-surface-2/70 border border-line text-[11px] text-ink">{m.name}</span>
           ))}
         </div>
       </div>
@@ -164,33 +164,33 @@ export function BattleAdvisorPage() {
   const maxScore = Math.max(1, ...picks.map(p => Math.abs(p.score)));
 
   return (
-    <div className="min-h-screen bg-gray-950 text-white">
+    <div className="min-h-screen bg-bg text-white">
       <div className="max-w-7xl mx-auto px-4 py-8">
         <header className="mb-6">
           <h1 className="text-3xl font-black tracking-tight flex items-center gap-2">
-            <span className="text-indigo-400">⚔</span> Battle Advisor
+            <span className="text-accent">⚔</span> Battle Advisor
           </h1>
-          <p className="text-gray-400 text-sm mt-1">
+          <p className="text-ink-muted text-sm mt-1">
             Add the Pokémon you expect to face. We infer their likely sets, then recommend which of your team to bring.
           </p>
         </header>
 
         {/* Team selector */}
         <div className="flex flex-wrap items-center gap-3 mb-6">
-          <label className="text-sm text-gray-400">Your team:</label>
+          <label className="text-sm text-ink-muted">Your team:</label>
           {teams.length ? (
             <select value={teamId ?? ''} onChange={e => setTeamId(e.target.value)}
-              className="bg-gray-800 border border-gray-700 rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:border-indigo-500 transition-colors">
+              className="bg-surface border border-line rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:border-accent transition-colors">
               {teams.map(t => <option key={t.id} value={t.id}>{t.name} ({t.members.length}/6)</option>)}
             </select>
           ) : (
-            <span className="text-sm text-gray-500">No teams yet — build one in the Team Builder first.</span>
+            <span className="text-sm text-ink-faint">No teams yet — build one in the Team Builder first.</span>
           )}
           <div className="flex items-center gap-1 ml-auto">
-            <span className="text-xs text-gray-500">Bring:</span>
+            <span className="text-xs text-ink-faint">Bring:</span>
             {([3, 4] as const).map(n => (
               <button key={n} onClick={() => setBringCount(n)}
-                className={`px-3 py-1 rounded-lg text-xs font-bold transition-colors ${bringCount === n ? 'bg-indigo-600 text-white' : 'bg-gray-800 text-gray-400 hover:text-white'}`}>
+                className={`px-3 py-1 rounded-lg text-xs font-bold transition-colors ${bringCount === n ? 'bg-accent text-white' : 'bg-surface text-ink-muted hover:text-white'}`}>
                 {n}
               </button>
             ))}
@@ -200,10 +200,10 @@ export function BattleAdvisorPage() {
         <div className="grid lg:grid-cols-2 gap-6">
           {/* Opponents column */}
           <section>
-            <h2 className="text-sm font-bold text-gray-300 mb-3">Opponent ({opponents.length}/6)</h2>
+            <h2 className="text-sm font-bold text-ink mb-3">Opponent ({opponents.length}/6)</h2>
             {opponents.length < 6 && <OpponentSearch onAdd={addOpponent} />}
             {opponents.length === 0 ? (
-              <div className="mt-4 h-40 flex items-center justify-center rounded-2xl border-2 border-dashed border-gray-800 text-gray-600 text-sm">
+              <div className="mt-4 h-40 flex items-center justify-center rounded-2xl border-2 border-dashed border-line text-ink-faint text-sm">
                 Add opponents to see recommendations
               </div>
             ) : (
@@ -217,30 +217,30 @@ export function BattleAdvisorPage() {
 
           {/* Recommendation column */}
           <section>
-            <h2 className="text-sm font-bold text-gray-300 mb-3">Recommended lead ({bringCount})</h2>
+            <h2 className="text-sm font-bold text-ink mb-3">Recommended lead ({bringCount})</h2>
             {!team || !members.length ? (
-              <div className="h-40 flex items-center justify-center rounded-2xl border-2 border-dashed border-gray-800 text-gray-600 text-sm text-center px-4">
+              <div className="h-40 flex items-center justify-center rounded-2xl border-2 border-dashed border-line text-ink-faint text-sm text-center px-4">
                 {teams.length ? 'This team has no Pokémon. Add some in the Team Builder.' : 'Create a team first.'}
               </div>
             ) : !opponents.length ? (
-              <div className="h-40 flex items-center justify-center rounded-2xl border-2 border-dashed border-gray-800 text-gray-600 text-sm">
+              <div className="h-40 flex items-center justify-center rounded-2xl border-2 border-dashed border-line text-ink-faint text-sm">
                 Waiting for opponents…
               </div>
             ) : (
               <div className="space-y-3">
                 {picks.map((p, i) => (
-                  <div key={p.member.id} className="animate-fade-in stagger bg-gray-800/70 border border-gray-700 rounded-2xl p-3" style={{ ['--i' as string]: i }}>
+                  <div key={p.member.id} className="animate-fade-in stagger bg-surface/70 border border-line rounded-2xl p-3" style={{ ['--i' as string]: i }}>
                     <div className="flex items-center gap-3">
-                      <div className="shrink-0 w-7 h-7 rounded-full bg-indigo-600 flex items-center justify-center text-sm font-black">{i + 1}</div>
+                      <div className="shrink-0 w-7 h-7 rounded-full bg-accent flex items-center justify-center text-sm font-black">{i + 1}</div>
                       <img src={artwork(p.member.pokemon)} alt={p.member.pokemon.name} className="w-14 h-14 object-contain shrink-0" loading="lazy" />
                       <div className="min-w-0 flex-1">
                         <p className="font-bold capitalize truncate">{p.member.nickname || pretty(p.member.pokemon.name)}</p>
-                        <p className="text-xs text-gray-500">{p.member.role} · Spe {spe(p.member)}</p>
+                        <p className="text-xs text-ink-faint">{p.member.role} · Spe {spe(p.member)}</p>
                       </div>
                     </div>
 
                     {/* score bar */}
-                    <div className="mt-2 h-1.5 rounded-full bg-gray-900 overflow-hidden">
+                    <div className="mt-2 h-1.5 rounded-full bg-surface-2 overflow-hidden">
                       <div className="h-full rounded-full bg-gradient-to-r from-indigo-500 to-emerald-400 transition-[width] duration-500"
                         style={{ width: `${Math.max(6, (Math.max(0, p.score) / maxScore) * 100)}%` }} />
                     </div>
@@ -260,7 +260,7 @@ export function BattleAdvisorPage() {
                         const faster = spe(p.member) > calcStat(o.pokemon.stats.find(s => s.name==='speed')?.base ?? 0, o.evs.spe, o.ivs.spe, o.nature, 'spe');
                         const tone = pct >= 100 ? 'bg-red-500/15 text-red-300 border-red-500/30'
                           : pct >= 50 ? 'bg-amber-500/15 text-amber-300 border-amber-500/30'
-                          : 'bg-gray-700/40 text-gray-400 border-gray-600/40';
+                          : 'bg-surface-3/40 text-ink-muted border-line-strong/40';
                         return (
                           <span key={o.pokemon.name} className={`text-[11px] px-1.5 py-0.5 rounded border ${tone}`} title={`Best-case vs ${pretty(o.pokemon.name)}`}>
                             {faster ? '⚡' : ''}{pretty(o.pokemon.name).split(' ')[0]} {pct}%
@@ -270,7 +270,7 @@ export function BattleAdvisorPage() {
                     </div>
                   </div>
                 ))}
-                <p className="text-[11px] text-gray-600 pt-1">
+                <p className="text-[11px] text-ink-faint pt-1">
                   ⚡ = you outspeed · % = best-case damage from a plausible set (max roll, Lv 50). Estimates, not a replacement for a full calc.
                 </p>
               </div>

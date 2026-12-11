@@ -82,12 +82,12 @@ export function MoveInput({ value, onChange, legalMoves, placeholder }: Props) {
         onChange={handleChange}
         onFocus={() => query.length >= 2 && setOpen(true)}
         onBlur={handleBlur}
-        className={`w-full bg-gray-900 border rounded-lg px-2 py-1.5 text-xs text-white placeholder-gray-600 focus:outline-none pr-6 ${
+        className={`w-full bg-surface-2 border rounded-lg px-2 py-1.5 text-xs text-white placeholder-ink-faint focus:outline-none pr-6 ${
           isIllegal
             ? 'border-red-500 focus:border-red-400'
             : value
               ? 'border-green-800 focus:border-green-600'
-              : 'border-gray-700 focus:border-red-500'
+              : 'border-line focus:border-accent'
         }`}
       />
 
@@ -104,13 +104,13 @@ export function MoveInput({ value, onChange, legalMoves, placeholder }: Props) {
 
       {/* Suggestions dropdown */}
       {open && suggestions.length > 0 && (
-        <div className="absolute z-50 top-full left-0 right-0 mt-0.5 bg-gray-800 border border-gray-600 rounded-xl shadow-2xl overflow-hidden">
+        <div className="absolute z-50 top-full left-0 right-0 mt-0.5 bg-surface border border-line-strong rounded-xl shadow-2xl overflow-hidden">
           {suggestions.map(m => (
             <button
               key={m.name}
               type="button"
               onMouseDown={() => selectMove(m.name)}
-              className="w-full text-left px-3 py-1.5 text-xs text-gray-200 hover:bg-gray-700 transition-colors"
+              className="w-full text-left px-3 py-1.5 text-xs text-ink hover:bg-surface-3 transition-colors"
             >
               {formatMoveName(m.name)}
             </button>
@@ -120,7 +120,7 @@ export function MoveInput({ value, onChange, legalMoves, placeholder }: Props) {
 
       {/* "No results" hint */}
       {open && query.length >= 2 && suggestions.length === 0 && (
-        <div className="absolute z-50 top-full left-0 right-0 mt-0.5 bg-gray-800 border border-red-700/50 rounded-xl px-3 py-2 text-xs text-red-400">
+        <div className="absolute z-50 top-full left-0 right-0 mt-0.5 bg-surface border border-red-700/50 rounded-xl px-3 py-2 text-xs text-red-400">
           Not in {placeholder.replace('Move ', '')} — can't learn this move
         </div>
       )}

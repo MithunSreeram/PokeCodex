@@ -13,24 +13,42 @@ export function PokemonCard({ pokemon, onClick }: Props) {
   return (
     <button
       onClick={onClick}
-      className="group relative flex flex-col items-center gap-2 rounded-2xl p-4 bg-gray-800 hover:bg-gray-750 border border-gray-700 hover:border-gray-500 transition-all duration-200 hover:scale-105 cursor-pointer w-full"
+      className="group relative flex flex-col items-center gap-2.5 w-full rounded-2xl p-4 cursor-pointer transition-all duration-200 hover:-translate-y-1"
+      style={{
+        background: 'var(--color-surface)',
+        border: '1px solid var(--color-line)',
+        boxShadow: '0 1px 0 0 #ffffff08 inset',
+      }}
+      onMouseEnter={e => {
+        e.currentTarget.style.borderColor = `color-mix(in srgb, ${primaryColor} 55%, transparent)`;
+        e.currentTarget.style.boxShadow = `0 1px 0 0 #ffffff12 inset, 0 10px 30px -14px ${primaryColor}, 0 0 0 1px color-mix(in srgb, ${primaryColor} 30%, transparent)`;
+      }}
+      onMouseLeave={e => {
+        e.currentTarget.style.borderColor = 'var(--color-line)';
+        e.currentTarget.style.boxShadow = '0 1px 0 0 #ffffff08 inset';
+      }}
     >
-      <span className="absolute top-2 right-3 text-xs text-gray-500 font-mono">
+      <span className="absolute top-2.5 right-3 text-[11px] font-mono" style={{ color: 'var(--color-ink-faint)' }}>
         #{String(pokemon.id).padStart(4, '0')}
       </span>
 
       <div
-        className="w-24 h-24 rounded-full flex items-center justify-center"
-        style={{ background: `${primaryColor}22` }}
+        className="w-24 h-24 rounded-2xl flex items-center justify-center transition-transform duration-200 group-hover:scale-105"
+        style={{ background: `radial-gradient(circle at 50% 35%, ${primaryColor}2e, ${primaryColor}10 70%, transparent)` }}
       >
         {pokemon.sprite ? (
-          <img src={pokemon.sprite} alt={pokemon.name} className="w-20 h-20 object-contain drop-shadow-lg" loading="lazy" />
+          <img
+            src={pokemon.sprite}
+            alt={pokemon.name}
+            className="w-20 h-20 object-contain drop-shadow-[0_6px_10px_rgba(0,0,0,0.45)]"
+            loading="lazy"
+          />
         ) : (
-          <div className="w-20 h-20 rounded-full bg-gray-700 flex items-center justify-center text-3xl">?</div>
+          <div className="w-20 h-20 rounded-full grid place-items-center text-3xl" style={{ background: 'var(--color-surface-3)', color: 'var(--color-ink-faint)' }}>?</div>
         )}
       </div>
 
-      <span className="text-white font-semibold capitalize text-sm">
+      <span className="font-semibold capitalize text-sm" style={{ color: 'var(--color-ink)' }}>
         {pokemon.name.replace(/-/g, ' ')}
       </span>
 

@@ -11,7 +11,7 @@ export function Spinner({ size = 8, className = '' }: Props) {
     <span
       role="status"
       aria-label="Loading"
-      className={`inline-block rounded-full border-gray-700 border-t-red-500 animate-spin ${className}`}
+      className={`inline-block rounded-full border-[var(--color-line-strong)] border-t-[var(--color-accent)] animate-spin ${className}`}
       style={{ width: px, height: px, borderWidth: Math.max(2, Math.round(px / 8)) }}
     />
   );

@@ -7,7 +7,7 @@ import { BattleAdvisorPage } from './pages/BattleAdvisorPage';
 export default function App() {
   return (
     <BrowserRouter>
-      <div className="min-h-screen bg-gray-950">
+      <div className="min-h-screen" style={{ background: 'var(--color-bg)', color: 'var(--color-ink)' }}>
         <NavBar />
         <Routes>
           <Route path="/" element={<PokedexPage />} />

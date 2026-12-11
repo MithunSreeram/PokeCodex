@@ -15,13 +15,13 @@ export function StatBar({ name, value, max = 255, modifier }: Props) {
   const labelClass =
     modifier === 'up'   ? 'text-red-400 font-bold' :
     modifier === 'down' ? 'text-blue-400 font-bold' :
-    'text-gray-400';
+    'text-ink-muted';
 
   return (
     <div className="flex items-center gap-3">
       <span className={`w-10 text-right text-xs uppercase ${labelClass}`}>{label}</span>
-      <span className="w-8 text-right text-sm font-semibold text-gray-200">{value}</span>
-      <div className="flex-1 h-2.5 rounded-full bg-gray-700 overflow-hidden">
+      <span className="w-8 text-right text-sm font-semibold text-ink">{value}</span>
+      <div className="flex-1 h-2.5 rounded-full bg-surface-3 overflow-hidden">
         <div
           className="h-full rounded-full transition-all duration-500"
           style={{ width: `${pct}%`, background: color }}
