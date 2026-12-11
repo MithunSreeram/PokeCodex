@@ -51,6 +51,7 @@ interface TeamStore {
   addMember: (teamId: string, pokemon: Pokemon, role?: VGCRole) => void;
   removeMember: (teamId: string, memberId: string) => void;
   updateMember: (teamId: string, memberId: string, patch: Partial<TeamMember>) => void;
+  replaceAllTeams: (teams: Team[]) => void;
 }
 
 export const useTeamStore = create<TeamStore>()(
@@ -112,6 +113,15 @@ export const useTeamStore = create<TeamStore>()(
               ? { ...t, updatedAt: Date.now(), members: t.members.map(m => m.id === memberId ? { ...m, ...patch } : m) }
               : t
           ),
+        })),
+
+      // Replace local teams wholesale — used by the cloud "Pull cloud→local" action.
+      replaceAllTeams: (teams) =>
+        set(s => ({
+          teams,
+          activeTeamId: teams.some(t => t.id === s.activeTeamId)
+            ? s.activeTeamId
+            : (teams[0]?.id ?? null),
         })),
     }),
     { name: 'pokecodex-teams' }
